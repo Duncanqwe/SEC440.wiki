@@ -1,2 +1,2 @@
 ### Redundant WAN
-* HA in [https://docs.vyos.io/en/latest/configuration/highavailability/index.html](Vyos)
+* HA in [Vyos](https://docs.vyos.io/en/latest/configuration/highavailability/index.html)
