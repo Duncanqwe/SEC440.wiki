@@ -1,3 +1,6 @@
+### Resetting Centos 7 Root Password
+[Link](https://www.tecmint.com/reset-forgotten-root-password-in-centos-7-rhel-7/)
+
 ## Redundant WAN
 
 HA in [Vyos](https://docs.vyos.io/en/latest/configuration/highavailability/index.html)
