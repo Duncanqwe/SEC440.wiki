@@ -1,1 +1,1 @@
-We use IP Porotocol 112 because VRRP isnt TCP or UDP so we use this instead
+We use IP Protocol 112 because VRRP isn't TCP or UDP so we use this instead
