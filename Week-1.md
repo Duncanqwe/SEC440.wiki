@@ -1,3 +1,34 @@
+# Initial Setup
+## Vyos 1 & 2
+### Vyos 1
+Network Information
+| ETH0  | Netmask | ETH1  | Netmask |
+| ------------- | ------------- | ------------- | ------------- |
+|  10.0.17.13 | /24 | 10.0.5.2 | /24 |
+
+```
+
+```
+
+### Vyos 2
+Network Information
+| ETH0  | Netmask | ETH1  | Netmask |
+| ------------- | ------------- | ------------- | ------------- |
+|  10.0.17.73 | /24 | 10.0.5.3 | /24 |
+
+## XUbuntu WAN & LAN
+### XUbuntu WAN
+
+
+### XUbuntu LAN
+
+
+## Web01
+
+
+
+
+
 ### Resetting Centos 7 Root Password
 [Link](https://www.tecmint.com/reset-forgotten-root-password-in-centos-7-rhel-7/)
 
