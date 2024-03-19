@@ -2,9 +2,9 @@
 ## Vyos 1 & 2
 ### Vyos 1
 Network Information
-| ETH0  | Netmask | ETH1  | Netmask |
+| ETH0  | Netmask | ETH1  | Netmask | ETH2  | Netmask |
 | ------------- | ------------- | ------------- | ------------- |
-|  10.0.17.13 | /24 | 10.0.5.2 | /24 |
+|  10.0.17.13 | /24 | 10.0.5.2 | /24 | 10.0.6.2 | /24 |
 
 ```
 set high-availability vrrp group langroup0 address 10.0.5.1/24
@@ -54,9 +54,9 @@ set system name-server '10.0.17.2'
 
 ### Vyos 2
 Network Information
-| ETH0  | Netmask | ETH1  | Netmask |
+| ETH0  | Netmask | ETH1  | Netmask | ETH2  | Netmask |
 | ------------- | ------------- | ------------- | ------------- |
-|  10.0.17.73 | /24 | 10.0.5.3 | /24 |
+|  10.0.17.73 | /24 | 10.0.5.3 | /24 | 10.0.6.3 | /24 |
 
 ```
 set high-availability vrrp group langroup0 address 10.0.5.1/24
