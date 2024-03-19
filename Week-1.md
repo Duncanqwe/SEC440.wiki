@@ -27,8 +27,6 @@ set interfaces ethernet eth1 description 'ethan-lan'
 set interfaces ethernet eth1 hw-id '00:50:56:a1:c7:e3'
 set interfaces ethernet eth2 address '10.0.6.2/24'
 set interfaces ethernet eth2 description 'OPT'
-set interfaces ethernet eth2 hw-id '00:50:56:a1:a8:12'
-set interfaces loopback lo
 set nat destination rule 10 description 'Port Forwarding: HTTP to WEB01-2'
 set nat destination rule 10 destination address '10.0.17.103'
 set nat destination rule 10 destination port '80'
