@@ -1,4 +1,40 @@
 # Initial Setup
+## XUbuntu WAN & LAN
+### XUbuntu WAN
+```
+sudo hostnamectl set-hostname UbuntuWan-Ethan
+adduser ethan
+sudo passwd
+sudo usermod -aG sudo ethan
+```
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/a5ac8844-cd19-48e8-86ce-b19fbc1ea7bc)
+
+
+### XUbuntu LAN
+```
+sudo hostnamectl set-hostname UbuntuLan-Ethan
+adduser ethan
+sudo passwd
+sudo usermod -aG sudo ethan
+```
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/13d67bc6-6f8f-4fea-9d6a-d9c837b0aba4)
+
+
+## Web01
+```
+nmtui
+useradd ethan
+passwd ethan
+usermod -aG wheel ethan
+```
+[This](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) is how you set up 2 auth and ssh.
+
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/0d8299d2-2983-4458-9a68-23c2362dcb63)
+
+
+### Resetting Centos 7 Root Password
+[Link](https://www.tecmint.com/reset-forgotten-root-password-in-centos-7-rhel-7/)
+
 ## Vyos 1 & 2
 ### Vyos 1
 Network Information
@@ -282,43 +318,6 @@ set service ssh listen-address '0.0.0.0'
 set system host-name 'fw2-ethan'
 set system name-server '10.0.17.2'
 ```
-
-## XUbuntu WAN & LAN
-### XUbuntu WAN
-```
-sudo hostnamectl set-hostname UbuntuWan-Ethan
-adduser ethan
-sudo passwd
-sudo usermod -aG sudo ethan
-```
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/a5ac8844-cd19-48e8-86ce-b19fbc1ea7bc)
-
-
-### XUbuntu LAN
-```
-sudo hostnamectl set-hostname UbuntuLan-Ethan
-adduser ethan
-sudo passwd
-sudo usermod -aG sudo ethan
-```
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/13d67bc6-6f8f-4fea-9d6a-d9c837b0aba4)
-
-
-## Web01
-```
-nmtui
-useradd ethan
-passwd ethan
-usermod -aG wheel ethan
-```
-[This](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) is how you set up 2 auth and ssh.
-
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/0d8299d2-2983-4458-9a68-23c2362dcb63)
-
-
-### Resetting Centos 7 Root Password
-[Link](https://www.tecmint.com/reset-forgotten-root-password-in-centos-7-rhel-7/)
-
 
 ## Reflection
 
