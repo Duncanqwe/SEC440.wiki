@@ -83,6 +83,28 @@ set nat source rule 10 source address '10.0.5.0/24'
 set nat source rule 10 translation address 'masquerade'
 ```
 
+## Setting Port Forwarding
+### Webserver (Port 80)
+```
+set nat destination rule 10 description 'Port Forwarding: HTTP to WEB01-2'
+set nat destination rule 10 destination address '10.0.17.103'
+set nat destination rule 10 destination port '80'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 protocol 'tcp'
+set nat destination rule 10 translation address '10.0.5.100'
+set nat destination rule 10 translation port '80'
+```
+
+### SSH (Port 22)
+```
+set nat destination rule 15 description 'Port Forwarding: SSH to WEB01-2'
+set nat destination rule 15 destination address '10.0.17.103'
+set nat destination rule 15 destination port '22'
+set nat destination rule 15 inbound-interface 'eth0'
+set nat destination rule 15 protocol 'tcp'
+set nat destination rule 15 translation address '10.0.5.100'
+set nat destination rule 15 translation port '22'
+```
 ## Setting VRRP
 ### Setting WAN
 ```
@@ -106,29 +128,6 @@ set high-availability vrrp group optgroup0 address 10.0.6.1/24
 set high-availability vrrp group optgroup0 interface 'eth2'
 set high-availability vrrp group optgroup0 priority '200'
 set high-availability vrrp group optgroup0 vrid '20'
-```
-
-## Setting Port Forwarding
-### Webserver (Port 80)
-```
-set nat destination rule 10 description 'Port Forwarding: HTTP to WEB01-2'
-set nat destination rule 10 destination address '10.0.17.103'
-set nat destination rule 10 destination port '80'
-set nat destination rule 10 inbound-interface 'eth0'
-set nat destination rule 10 protocol 'tcp'
-set nat destination rule 10 translation address '10.0.5.100'
-set nat destination rule 10 translation port '80'
-```
-
-### SSH (Port 22)
-```
-set nat destination rule 15 description 'Port Forwarding: SSH to WEB01-2'
-set nat destination rule 15 destination address '10.0.17.103'
-set nat destination rule 15 destination port '22'
-set nat destination rule 15 inbound-interface 'eth0'
-set nat destination rule 15 protocol 'tcp'
-set nat destination rule 15 translation address '10.0.5.100'
-set nat destination rule 15 translation port '22'
 ```
 
 ### Master List of configs
@@ -225,6 +224,29 @@ set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
 ```
 
+## Setting Port Forwarding
+### Webserver (Port 80)
+```
+set nat destination rule 10 description 'Port Forwarding: HTTP to WEB01-2'
+set nat destination rule 10 destination address '10.0.17.103'
+set nat destination rule 10 destination port '80'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 protocol 'tcp'
+set nat destination rule 10 translation address '10.0.5.100'
+set nat destination rule 10 translation port '80'
+```
+
+### SSH (Port 22)
+```
+set nat destination rule 15 description 'Port Forwarding: SSH to WEB01-2'
+set nat destination rule 15 destination address '10.0.17.103'
+set nat destination rule 15 destination port '22'
+set nat destination rule 15 inbound-interface 'eth0'
+set nat destination rule 15 protocol 'tcp'
+set nat destination rule 15 translation address '10.0.5.100'
+set nat destination rule 15 translation port '22'
+```
+
 ## Setting VRRP
 ### Setting WAN
 ```
@@ -248,29 +270,6 @@ set high-availability vrrp group optgroup0 address 10.0.6.1/24
 set high-availability vrrp group optgroup0 interface 'eth2'
 set high-availability vrrp group optgroup0 priority '100'
 set high-availability vrrp group optgroup0 vrid '20'
-```
-
-## Setting Port Forwarding
-### Webserver (Port 80)
-```
-set nat destination rule 10 description 'Port Forwarding: HTTP to WEB01-2'
-set nat destination rule 10 destination address '10.0.17.103'
-set nat destination rule 10 destination port '80'
-set nat destination rule 10 inbound-interface 'eth0'
-set nat destination rule 10 protocol 'tcp'
-set nat destination rule 10 translation address '10.0.5.100'
-set nat destination rule 10 translation port '80'
-```
-
-### SSH (Port 22)
-```
-set nat destination rule 15 description 'Port Forwarding: SSH to WEB01-2'
-set nat destination rule 15 destination address '10.0.17.103'
-set nat destination rule 15 destination port '22'
-set nat destination rule 15 inbound-interface 'eth0'
-set nat destination rule 15 protocol 'tcp'
-set nat destination rule 15 translation address '10.0.5.100'
-set nat destination rule 15 translation port '22'
 ```
 
 ### Master List of configs
