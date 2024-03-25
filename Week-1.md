@@ -26,6 +26,9 @@ nmtui
 useradd ethan
 passwd ethan
 usermod -aG wheel ethan
+sudo firewall-cmd --permanent --zone=public --add-port=80/tcp
+sudo firewall-cmd --permanent --zone=public --add-port=22/tcp
+sudo firewall-cmd --reload
 ```
 [This](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) is how you set up 2 auth and ssh.
 
