@@ -34,6 +34,7 @@ sudo firewall-cmd --reload
 
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/0d8299d2-2983-4458-9a68-23c2362dcb63)
 
+[This](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7) is how you set up a webserver on centos7
 
 ### Resetting Centos 7 Root Password
 [Link](https://www.tecmint.com/reset-forgotten-root-password-in-centos-7-rhel-7/)
