@@ -323,4 +323,6 @@ set system name-server '10.0.17.2'
 
 ## Reflection
 
+MAKE SURE TO TRIPLE CHECK YOUR VYOS COMMANDS
+
 Besides forgetting to save my github and having to rewrite all of my documentation, the setup for this lab was more daunting at the start then once I was able to break it down and begin working on it.
