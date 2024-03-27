@@ -19,3 +19,31 @@ sudo usermod -aG sudo ethan
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/6c27b9f4-588d-439a-91ea-68fe5f76541d)
 `sudo netplan try`
 
+## FW01 & 02
+### FW01
+```
+set nat source rule 20 description 'NAT FROM OPT to WAN'
+set nat source rule 20 outbound-interface eth0
+set nat source rule 20 source address 10.0.6.0/24
+set nat source rule 20 translation address masquerade
+set service dns forwarding allow-from 10.0.6.0/24
+set service dns forwarding listen-address 10.0.6.1
+commit
+save
+```
+
+### FW02
+```
+set nat source rule 20 description 'NAT FROM OPT to WAN'
+set nat source rule 20 outbound-interface eth0
+set nat source rule 20 source address 10.0.6.0/24
+set nat source rule 20 translation address masquerade
+set service dns forwarding allow-from 10.0.6.0/24
+set service dns forwarding listen-address 10.0.6.1
+commit
+save
+```
+
+### HAProxy Setup
+[Source 1](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/backends/)
+[Source 2](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/install_haproxy_example1)
