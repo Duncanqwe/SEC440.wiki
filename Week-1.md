@@ -30,11 +30,11 @@ sudo firewall-cmd --permanent --zone=public --add-port=80/tcp
 sudo firewall-cmd --permanent --zone=public --add-port=22/tcp
 sudo firewall-cmd --reload
 ```
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/0d8299d2-2983-4458-9a68-23c2362dcb63)
+
 [This](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) is how you set up 2 auth and ssh.
 
 *When setting up 2fa use `ssh-keygen -t rsa -b 4096` to generate the keypair 
-
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/0d8299d2-2983-4458-9a68-23c2362dcb63)
 
 [This](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7) is how you set up a webserver on centos7
 
