@@ -44,6 +44,38 @@ commit
 save
 ```
 
-### HAProxy Setup
-[Source 1](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/backends/)
-[Source 2](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/install_haproxy_example1)
+## HAProxy Setup
+### HA01
+
+`sudo nano /etc/haproxy/haproxy.cfg`
+
+```
+frontend http_web *:80
+    mode http
+    default_backend rgw
+
+backend myservers
+    server web01 10.0.5.100:80 check
+    server web02 10.0.5.101:80 check
+```
+
+### HA02
+
+`sudo nano /etc/haproxy/haproxy.cfg`
+
+```
+frontend http_web *:80
+    mode http
+    default_backend rgw
+
+backend myservers
+    server web01 10.0.5.100:80 check
+    server web02 10.0.5.101:80 check
+```
+
+
+[HA Proxy Setup](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/backends/)
+
+[HA Proxy Setup RedHat](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/install_haproxy_example1)
+
+[HA Proxy Backend](https://www.haproxy.com/blog/haproxy-configuration-basics-load-balance-your-servers)
