@@ -50,11 +50,12 @@ save
 `sudo nano /etc/haproxy/haproxy.cfg`
 
 ```
-frontend http_web *:80
-    mode http
-    default_backend rgw
+frontend HA
+    bind *:80
+    default_backend servers
 
-backend myservers
+backend servers
+    balance roundrobin
     server web01 10.0.5.100:80 check
     server web02 10.0.5.101:80 check
 ```
@@ -64,14 +65,17 @@ backend myservers
 `sudo nano /etc/haproxy/haproxy.cfg`
 
 ```
-frontend http_web *:80
-    mode http
-    default_backend rgw
+frontend HA
+    bind *:80
+    default_backend servers
 
-backend myservers
+backend servers
+    balance roundrobin
     server web01 10.0.5.100:80 check
     server web02 10.0.5.101:80 check
 ```
+`sudo systemctl start haproxy`
+`sudo systemctl status haproxy`
 
 
 [HA Proxy Setup](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/backends/)
@@ -79,3 +83,4 @@ backend myservers
 [HA Proxy Setup RedHat](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/install_haproxy_example1)
 
 [HA Proxy Backend](https://www.haproxy.com/blog/haproxy-configuration-basics-load-balance-your-servers)
+
