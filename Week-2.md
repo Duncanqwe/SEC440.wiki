@@ -84,3 +84,60 @@ backend servers
 
 [HA Proxy Backend](https://www.haproxy.com/blog/haproxy-configuration-basics-load-balance-your-servers)
 
+## Keepalive setup
+
+### FW01-02
+```
+config
+delete nat destination rule 10
+set nat destination rule 20 description 'HTTP from WAN --> HA'
+set nat destination rule 20 destination address '10.0.17.103'
+set nat destination rule 20 destination port '80'
+set nat destination rule 20 inbound-interface 'eth0'
+set nat destination rule 20 protocol 'tcp'
+set nat destination rule 20 translation address '10.0.6.10'
+set nat destination rule 20 translation port '80'
+commit
+```
+
+### HA01-02
+
+```
+sudo apt update
+sudo apt install keepalived -y
+```
+
+Next in `/etc/keepalived/keepalived.conf`
+
+When configuring make sure to change `priority` from 200 to 100 on HA02
+```
+vrrp_instance ha {
+    state MASTER
+    interface ens160
+    virtual_router_id 30
+    priority 200
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass ethan
+    }
+    virtual_ipaddress {
+      10.0.6.10/24
+    }
+}
+```
+```
+sudo systemctl restart keepalived
+sudo systemctl status keepalived
+```
+
+On both HA01-02 run these after the setup
+```
+sudo systemctl enable haproxy
+sudo systemctl enable keepalived
+```
+
+
+[Installing keepalived on ubuntu 20.04](https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/)
+
+[HA Cluster with keepalived](https://www.learnitguide.net/2021/11/configure-ha-cluster-using-keepalived.html)
