@@ -87,9 +87,11 @@ backend servers
 ## Keepalive setup
 
 ### FW01-02
+
+`delete nat destination rule 10`
+
 ```
 config
-delete nat destination rule 10
 set nat destination rule 20 description 'HTTP from WAN --> HA'
 set nat destination rule 20 destination address '10.0.17.103'
 set nat destination rule 20 destination port '80'
