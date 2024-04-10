@@ -78,11 +78,15 @@ backend servers
 `sudo systemctl status haproxy`
 
 
+* 
+* Make sure to restart `sudo systemctl restart haproxy` both haproxy after setup, use `sudo ss -tulnp | grep :80`to see if its listening
+
 [HA Proxy Setup](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/core-concepts/backends/)
 
 [HA Proxy Setup RedHat](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/install_haproxy_example1)
 
 [HA Proxy Backend](https://www.haproxy.com/blog/haproxy-configuration-basics-load-balance-your-servers)
+
 
 ## Keepalive setup
 
