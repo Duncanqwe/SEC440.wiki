@@ -102,7 +102,7 @@ set nat destination rule 20 translation port '80'
 commit
 ```
 
-### HA01-02
+### HA01
 
 ```
 sudo apt update
@@ -133,7 +133,42 @@ sudo systemctl restart keepalived
 sudo systemctl status keepalived
 ```
 
-On both HA01-02 run these after the setup
+```
+sudo systemctl enable haproxy
+sudo systemctl enable keepalived
+```
+
+### HA02
+
+```
+sudo apt update
+sudo apt install keepalived -y
+```
+
+Next in `/etc/keepalived/keepalived.conf`
+
+When configuring make sure to change `priority` from 200 to 100 on HA02
+```
+vrrp_instance ha {
+    state BACKUP
+    interface ens160
+    virtual_router_id 30
+    priority 200
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass ethan
+    }
+    virtual_ipaddress {
+      10.0.6.10/24
+    }
+}
+```
+```
+sudo systemctl restart keepalived
+sudo systemctl status keepalived
+```
+
 ```
 sudo systemctl enable haproxy
 sudo systemctl enable keepalived
