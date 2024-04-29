@@ -246,3 +246,24 @@ Double check the status:
 ```
 sudo systemctl status mariadb.service
 ```
+
+## Adding DB01 - 3 to HAProxy
+
+All you need to do is on HA01 add this to `sudo nano /etc/haproxy/haproxy.cfg`
+```
+frontend DB
+    bind *:3306
+    mode tcp
+    default_backend dbpool
+backend dbpool
+    balance roundrobin
+    mode tcp
+    server db01 10.0.5.201:3306 check
+    server db02 10.0.5.202:3306 check
+    server db03 10.0.5.203:3306 check
+```
+Then restart HAProxy
+```
+sudo systemctl restart haproxy
+sudo systemctl status haproxy
+```
