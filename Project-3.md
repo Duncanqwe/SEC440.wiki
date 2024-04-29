@@ -216,6 +216,11 @@ Job for mariadb.service failed because the control process exited with error cod
 See "systemctl status mariadb.service" and "journalctl -xeu mariadb.service" for details.
 ```
 
+(Before you check for the file see if `safe_to_bootstrap: 1` is 1 if its 0 change it to 1 and try again)
+```
+sudo nano /var/lib/mysql/grastate.dat
+```
+
 Create the Script File:
 ```
 sudo touch /etc/mysql/debian-start
