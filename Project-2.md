@@ -2,7 +2,7 @@
 ## Setup Plan
 1. Web02
 2. HA01/02
-i. d
+> 1. d
 3.
 
 ## Web02
