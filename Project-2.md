@@ -1,9 +1,12 @@
 # Project 2 - Web and Proxy Redundancy
 ## Setup Plan
 1. Web02
+> 1. Basic setup like web01
 2. HA01/02
-> 1. d
-3.
+> 1. Basic Box setup
+3. Set up HAProxy on HA01/02
+> 1. Add WEB01/02 to HAProxy
+> 2. Setup keepalived on HA01/02
 
 ## Web02
 * Followed the same steps taken in the week 1 setup of [web01](https://github.com/Duncanqwe/SEC440/wiki/Week-1#web01)
