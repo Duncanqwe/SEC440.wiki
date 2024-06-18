@@ -1,9 +1,9 @@
 # Project 2 - Web and Proxy Redundancy
 ## Setup Plan
 1. Web02
-1. HA01/02
- 2. d
-1.
+2. HA01/02
+ a. d
+3.
 
 ## Web02
 * Followed the same steps taken in the week 1 setup of [web01](https://github.com/Duncanqwe/SEC440/wiki/Week-1#web01)
