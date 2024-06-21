@@ -147,7 +147,6 @@ Click the cog at the top right > click extensions > add Active Directory and DNS
 
 You should now be able to also launch a PowerShell session 
 
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/5e8b4b99-dcc1-4cf9-a427-357f4c111d5f)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/8f4c69f9-c115-406e-99fc-769ad567a387)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/26fda03d-8f67-4b07-b543-324accb7b15d)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/6307edfd-bfe2-44c5-8850-ebfae806085f)
