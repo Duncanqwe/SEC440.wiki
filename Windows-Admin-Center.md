@@ -114,15 +114,39 @@ ipconfig /renew
 ```
 
 ## The Lab
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7015306c-5ec7-4084-8cc3-f68d71ef9741)
+
+On AD01 you will met with this prompt click get more info
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/48c77d63-034d-4681-a3fe-74951e2a541a)
+
+After running the download wizard you are given your URL for WAC
+
+> Since we are using a domain add ethan.local after `https://fs01.ethan.local`
+
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7015306c-5ec7-4084-8cc3-f68d71ef9741)
+
+Sign in with your Domain Admin credentials
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7d87e75e-e44d-4e1f-9438-03825317ee47)
+
+You will be met with this home screen
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/9fcfd45b-a394-49e7-ab07-24acad028cce)
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/f53193e6-5be1-428c-ac44-2d8a3d1292d4)
+
+Add WKS01 and AD01 then click on AD01 you will enter your Domain Admin credentials 
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/04b146ec-31d4-4f91-bc8e-b66d7112ead8)
+
+Click the cog at the top right > click extensions > add Active Directory and DNS
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/98a2f823-c2a5-4196-b689-e14ea7cdff80)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/6dc84285-e3a1-48bf-99b0-83c7b62e6814)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/3fa705f9-adf1-4416-b5d6-d2cd2d79f70f)
+
+You should now be able to also launch a PowerShell session 
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/5e8b4b99-dcc1-4cf9-a427-357f4c111d5f)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/8f4c69f9-c115-406e-99fc-769ad567a387)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/26fda03d-8f67-4b07-b543-324accb7b15d)
