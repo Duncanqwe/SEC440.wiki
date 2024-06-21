@@ -78,3 +78,11 @@ python3 webapp.py
 chmod 400 Ethan_Prep_Keypair.pem
 ssh -i Ethan_Prep_Keypair.pem ubuntu@ec2-52-201-212-145.compute-1.amazonaws.com
 ```
+
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install wheel Flask pyOpenSSL requests-oauthlib
+pip install requests-oauthlib
+python3 awswebapp.py
+```
