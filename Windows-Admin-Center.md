@@ -148,10 +148,18 @@ Click the cog at the top right > click extensions > add Active Directory and DNS
 You should now be able to also launch a PowerShell session 
 
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/8f4c69f9-c115-406e-99fc-769ad567a387)
+
+Create a new folder then move wks01 from Computers to the new folder you created
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/26fda03d-8f67-4b07-b543-324accb7b15d)
+
+After that go in to Group Policy Management > Domains > ethan.local, Find the folder you just created, Right click and select "Create a GPO in this Domain, and link it here", Naming it WAC
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/6307edfd-bfe2-44c5-8850-ebfae806085f)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/274073b4-3951-4531-89cf-6871732b96eb)
-![image](https://github.com/Duncanqwe/SEC440/assets/70866959/588e61d8-2bae-410a-a857-180a9cb1650a)
+
+Right click WAC > Edit, go to Computer Configuration > Policies > Administrative Templates > Windows Components > Windows Remote Management (WinRM) > WinRM Service. Select Enabled and `*` both IPv4&6 filter
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/baae191e-05eb-4763-a6c5-9df8f13d8536)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/13d903d0-77cc-4688-ba7e-618193395cdd)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/b4cb4eb9-110b-4e51-a433-59cecb03b957)
