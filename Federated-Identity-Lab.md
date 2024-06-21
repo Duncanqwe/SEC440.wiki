@@ -1,6 +1,6 @@
 ## Registering OAuth App under Setting > Dev Settings
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/b863ec41-2a4b-4853-9c55-7234660bd9c8)
-### make not of your client secret
+### *Make note of your client secret*
 ## Setting up Flask app on Ubuntu WAN
 
 ## WAN Box Setup
