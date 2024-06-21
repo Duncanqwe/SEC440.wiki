@@ -1,3 +1,119 @@
+## AD01 Setup
+### Initial Start
+* Make sure it on the LAN network
+* Power on and change the password
+
+### Change timezone and set hostname
+* Set updates to manual (option 5)
+* Set the timezone to EST (option 9)
+* Set the hostname to AD01-ethan (option 2)
+* Restart
+
+### Configure Network
+* Open network settings in sconfig (option 8)
+* Configure IPv4 settings:
+* IP: 10.0.5.5
+* Subnet: 255.255.255.0
+* Gateway: 10.0.5.1
+* DNS: 10.0.5.1
+
+* Quick Test
+> * Ping google
+```
+ping google.com
+```
+
+### Install AD DS and Set Domain Name:
+```
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName "ethan.local"
+```
+* Restart the VM
+
+### Install DNS and Create Zones:
+```
+Install-WindowsFeature DNS -IncludeManagementTools
+Add-DnsServerPrimaryZone -NetworkID 10.0.5.0/24 -ReplicationScope "Domain"
+Add-DnsServerResourceRecordA -CreatePtr -Name "fs01-ethan" -ZoneName "ethan.local" -AllowUpdateAny -IPv4Address "10.0.5.7"
+Add-DnsServerResourceRecordPtr -Name "5" -ZoneName "5.0.10.in-addr.arpa" -AllowUpdateAny -AgeRecord -PtrDomainName "ad01-ethan.ethan.local"
+```
+
+### Verify DNS Configuration:
+* Run nslookup on the servers:
+```
+nslookup ad01-ethan
+nslookup fs01-ethan
+```
+
+### Create Domain Admin User:
+* Path `Users and Computers > ethan.local > Users`
+* Create a new user named ethan-adm
+* Add the user to Domain Admins and Enterprise Admins
+
+### Log in as Domain Admin and Install DHCP:
+```
+Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DHCPServerv4Scope -Name "wac-scope" -StartRange 10.0.5.50 -EndRange 10.0.5.75 -SubnetMask 255.255.255.0 -State Active -LeaseDuration 1.00:00:00
+Set-DHCPServerv4OptionValue -ScopeID 10.0.5.0 -DnsDomain ethan.local -DnsServer 10.0.5.5 -Router 10.0.5.1
+Add-DHCPServerInDC -DnsName "ad01-ethan.ethan.local" -IpAddress 10.0.5.5
+Restart-Service dhcpserver
+```
+
+## FS01 Setup
+### Initial Start
+* Make sure it on the LAN network
+* Power on and change the password
+
+### Change timezone and set hostname
+* Set updates to manual (option 5)
+* Set the timezone to EST (option 9)
+* Set the hostname to AD01-ethan (option 2)
+* Restart
+
+### Configure Network
+* Open network settings in sconfig (option 8).
+* IP: 10.0.5.7
+* Subnet: 255.255.255.0
+* Gateway: 10.0.5.1
+* DNS: 10.0.5.5
+
+### Join Domain:
+Open PowerShell and join the domain:
+```
+Add-Computer -DomainName ethan.local -Credential ethan-adm -Restart
+```
+
+### Log in as Domain Admin and Verify
+* Run the follow in Powershell or CMD
+```
+whoami
+nslookup fs01-ethan
+nslookup ad01-ethan
+```
+
+## WKS01 Setup
+### Initial Start
+* Make sure it on the LAN network
+
+### Join the Domain
+```
+Add-Computer -DomainName ethan.local -NewName wks01-ethan -Credential ethan-adm -Restart
+```
+Note: If you encounter an error with renaming the PC, use the following command:
+```
+Rename-Computer -NewName wks01-ethan -DomainCredential ethan.local\ethan-adm -Restart
+```
+
+### Firewall ICMP
+* `Windows Defender Firewall > Advanced Settings > Inbound Rules > File and Printer Sharing (echo requests IPv4)` Enable Both
+* Renew the IP
+```
+ipconfig /renew
+```
+
+## The Lab
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7015306c-5ec7-4084-8cc3-f68d71ef9741)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/48c77d63-034d-4681-a3fe-74951e2a541a)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7d87e75e-e44d-4e1f-9438-03825317ee47)
