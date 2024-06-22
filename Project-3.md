@@ -272,3 +272,107 @@ Then restart HAProxy
 sudo systemctl restart haproxy
 sudo systemctl status haproxy
 ```
+
+### Load Balancing Data Bases on HA1&2
+
+In `/etc/haproxy/haproxy.conf/` these changes were made
+
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/ca409def-7e12-40be-96f8-abfa60b861f1)
+
+After, restart HAProxy
+```
+sudo systemctl restart haproxy
+sudo systemctl status haproxy
+```
+
+## Database
+
+After logging in to MariaDB on u1 `sudo mysql -u root -p` you will then create the database
+
+```
+CREATE DATABASE trees;
+USE trees;
+CREATE TABLE trees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    consumables VARCHAR(100) NOT NULL,
+    height INT NOT NULL,
+    description TEXT
+);
+INSERT INTO trees (id, name, type, consumables, height, description) VALUES
+(3, 'Sugar Maple', 'Deciduous', 'Sap for syrup', 82, 'Known for its vibrant fall colors and syrup production.'),
+(6, 'White Pine', 'Conifer', 'Cones with seeds', 150, 'Tall evergreen, often used in landscaping and for timber.'),
+(9, 'Red Oak', 'Deciduous', 'Acorns', 75, 'Valuable for its strong wood and aesthetic appearance.'),
+(12, 'Black Cherry', 'Deciduous', 'Cherries', 50, 'Produces edible cherries and valuable dark-colored wood.');
+```
+
+## Changes to WEB01&2
+
+In the /var/www/html/index.html file I changed to this:
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ethan's Trees In Vermont</title>
+</head>
+<body>
+    <h1>Tree Information</h1>
+    <form action="trees.php" method="post">
+        Which tree do you want to know about? (Options: Sugar Maple, White$
+        Tree name:
+        <select name="name">
+            <option value="Sugar Maple">Sugar Maple</option>
+            <option value="White Pine">White Pine</option>
+            <option value="Red Oak">Red Oak</option>
+            <option value="Black Cherry">Black Cherry</option>
+        </select><br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+```
+
+Then I also made a php file called trees.php
+
+```
+<?php
+// Database connection info
+$servername = "10.0.5.201";
+$username = "ethan-adm";
+$password = "(Tigerlilly12)";
+$dbname = "trees"; // Replace with your database name
+
+// Get name from HTML form via POST method
+$name = $_POST['name'];
+
+// Connect to the database
+$connect = new mysqli($servername, $username, $password, $dbname);
+if ($connect->connect_error) {
+    die("Connection failed: " . $connect->connect_error);
+}
+
+// SQL query to fetch details about a specific tree by its name using prepared statements
+$query = $connect->prepare("SELECT * FROM trees WHERE name = ?");
+$query->bind_param("s", $name);
+$query->execute();
+$output = $query->get_result();
+
+// Check if there are any results and display them
+if ($output->num_rows > 0) {
+    while ($row = $output->fetch_assoc()) {
+        echo "Name: " . htmlspecialchars($row["name"]) . "<br>";
+        echo "Type: " . htmlspecialchars($row["type"]) . "<br>";
+        echo "Consumables: " . htmlspecialchars($row["consumables"]) . "<br>";
+        echo "Height: " . htmlspecialchars($row["height"]) . "<br>";
+        echo "Description: " . htmlspecialchars($row["description"]) . "<br><br>";
+    }
+} else {
+    echo "No results found";
+}
+
+$query->close();
+$connect->close();
+?>
+```
