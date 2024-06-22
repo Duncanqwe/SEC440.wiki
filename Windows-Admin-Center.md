@@ -158,13 +158,35 @@ After that go in to Group Policy Management > Domains > ethan.local, Find the fo
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/6307edfd-bfe2-44c5-8850-ebfae806085f)
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/274073b4-3951-4531-89cf-6871732b96eb)
 
-Right click WAC > Edit, go to Computer Configuration > Policies > Administrative Templates > Windows Components > Windows Remote Management (WinRM) > WinRM Service. Select Enabled and `*` both IPv4&6 filter
+WAC > Edit, go to Computer Configuration > Policies > Administrative Templates > Windows Components > Windows Remote Management (WinRM) > WinRM Service. Select Enabled and `*` both IPv4&6 filter
 
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/baae191e-05eb-4763-a6c5-9df8f13d8536)
+
+Next go to Computer Configuration > Policies > Windows Settings > Security Settings > System Services. Check Define this policy setting and select Automatic 
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/13d903d0-77cc-4688-ba7e-618193395cdd)
+
+Next go to Computer Configuration->Policies->Windows Settings->Security Settings->Windows Defender Firewall->Windows Defender Firewall. Right click Inbound Rules and create a new rule
+
+Type: Predefined: Windows Remote Management
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/b4cb4eb9-110b-4e51-a433-59cecb03b957)
+
+Predefined Rules: unselect the first rule (public)
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/4c863eaa-c23c-42b1-8ca5-5cab52179013)
+
+Action: Allow the connection
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/249295cd-2a63-4917-9c4a-fa3eb02256e0)
+
+After Making these changes go onto wks01 and run `gpupdate` then restart it 
+
+Once wks01 is restarted go back to WAC click on WKS01 put in your credentials was a caviot to the username `ETHAN\ethan-adm`. Then click the cog and enable Remote Desktop.
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7541388d-8be2-4242-838e-982ca5a13262)
+
+Sign in again and you will have access
+
 ![image](https://github.com/Duncanqwe/SEC440/assets/70866959/7938184f-c076-411d-a1ae-67306ea1db78)
 
