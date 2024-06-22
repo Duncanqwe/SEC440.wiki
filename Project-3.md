@@ -376,3 +376,5 @@ $query->close();
 $connect->close();
 ?>
 ```
+
+![image](https://github.com/Duncanqwe/SEC440/assets/70866959/1203bd07-b675-4404-8319-9b834ac84274)
